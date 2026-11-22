@@ -1,17 +1,18 @@
 const mongoose = require('mongoose');
 const Grid = require('gridfs-stream');
 const dns = require('dns');
-const mongoURI = require('../mongo');
+const mongoURI = process.env.MONGODB_URI;
+
+if (!mongoURI) {
+    throw new Error('MONGODB_URI is not defined in environment variables');
+}
 
 let gfs;
 
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 async function connectToDb() {
-    await mongoose.connect(mongoURI, {
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
-    });
+    await mongoose.connect(mongoURI);
 
     const db = mongoose.connection;
 
